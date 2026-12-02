@@ -723,7 +723,7 @@ Também considero importante manter atualizadas as dependências do projeto e te
 
 Desenvolvi este projeto como uma ferramenta independente para auxiliar minhas atividades de lançamento de notas.
 
-**Autor:** Ronilson Vieira
+**Autor:** Ronilson Souza
 
 **GitHub:** [@Ronilsondev](https://github.com/Ronilsondev)
 
