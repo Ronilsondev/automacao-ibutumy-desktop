@@ -47,3 +47,36 @@ pub fn prepare_plan(students: Vec<StudentRecord>) -> Result<AutomationPlan, Stri
         students,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn student(matricula: &str, nota: f64) -> StudentRecord {
+        StudentRecord {
+            matricula: matricula.to_string(),
+            nome: format!("Aluno {matricula}"),
+            nota,
+            row_number: 2,
+        }
+    }
+
+    #[test]
+    fn accepts_valid_students() {
+        let plan = prepare_plan(vec![student("1", 8.5), student("2", 10.0)]).unwrap();
+        assert_eq!(plan.total_students, 2);
+    }
+
+    #[test]
+    fn rejects_duplicate_enrollment() {
+        let error = prepare_plan(vec![student("1", 8.0), student("1", 9.0)]).unwrap_err();
+        assert!(error.contains("duplicada"));
+    }
+
+    #[test]
+    fn rejects_invalid_grade() {
+        assert!(prepare_plan(vec![student("1", 11.0)]).is_err());
+        assert!(prepare_plan(vec![student("1", -1.0)]).is_err());
+        assert!(prepare_plan(vec![student("1", f64::NAN)]).is_err());
+    }
+}

@@ -2,7 +2,6 @@
 import {
   LayoutDashboard,
   FileSpreadsheet,
-  Users,
   PlayCircle,
   History,
   Settings,
@@ -23,7 +22,6 @@ const menuItems: {
 }[] = [
   { label: "Visão geral", icon: LayoutDashboard, id: "dashboard" },
   { label: "Planilhas", icon: FileSpreadsheet, id: "planilhas" },
-  { label: "Alunos", icon: Users, id: "alunos" },
   { label: "Automação", icon: PlayCircle, id: "automacao" },
   { label: "Histórico", icon: History, id: "historico" },
 ];

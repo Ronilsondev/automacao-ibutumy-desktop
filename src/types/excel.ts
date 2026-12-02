@@ -19,9 +19,16 @@ export interface ExcelPreview {
   students: StudentRecord[];
   validation_issues: ValidationIssue[];
   parse_error: string | null;
+  turma: string;
 }
 
 export interface AutomationPlan {
   total_students: number;
   students: StudentRecord[];
+}
+
+export interface PreparedAutomation {
+  turma: string;
+  file_name: string;
+  plan: AutomationPlan;
 }

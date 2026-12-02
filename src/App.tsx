@@ -7,6 +7,7 @@ import Planilhas from "./pages/Planilhas";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import Configuracoes from "./pages/Configuracoes";
 import Automacao from "./pages/Automacao";
+import type { PreparedAutomation } from "./types/excel";
 
 import type { PageId } from "./types/navigation";
 
@@ -23,10 +24,6 @@ const pages: Record<
   planilhas: {
     title: "Planilhas",
     description: "Importação e gerenciamento de arquivos Excel",
-  },
-  alunos: {
-    title: "Alunos",
-    description: "Consulta e organização dos alunos",
   },
   automacao: {
     title: "Automação",
@@ -46,6 +43,9 @@ function App() {
   const [currentPage, setCurrentPage] =
     useState<PageId>("dashboard");
 
+  const [preparedAutomations, setPreparedAutomations] =
+    useState<PreparedAutomation[]>([]);
+
   const current = pages[currentPage];
 
   function renderPage() {
@@ -54,10 +54,20 @@ function App() {
         return <Dashboard />;
 
       case "planilhas":
-        return <Planilhas />;
+        return (
+          <Planilhas
+            automations={preparedAutomations}
+            onAutomationsChange={setPreparedAutomations}
+          />
+        );
 
       case "automacao":
-        return <Automacao />;
+        return (
+          <Automacao
+            automations={preparedAutomations}
+            onOpenSettings={() => setCurrentPage("configuracoes")}
+          />
+        );
 
       case "configuracoes":
         return <Configuracoes />;

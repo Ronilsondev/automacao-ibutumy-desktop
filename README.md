@@ -38,7 +38,9 @@ O projeto utiliza uma arquitetura híbrida, separando a interface, a lógica de 
 automacao-ibutumy/
 │
 ├── automation-worker/
-│   └── ibutumy_worker.py
+│   ├── ibutumy_worker.py
+│   └── tests/
+│       └── test_worker.py
 │
 ├── src/
 │   ├── components/
@@ -70,26 +72,39 @@ automacao-ibutumy/
 
 - Interface desktop com identidade visual inspirada no Linear.
 - Navegação entre módulos da aplicação.
-- Importação de planilhas Excel.
-- Leitura e validação de dados dos estudantes.
-- Visualização dos registros importados.
-- Preparação de planos de automação.
+- Importação de várias planilhas Excel (`nota_100.xlsx`, `nota_101.xlsx`...).
+- Identificação da turma pelo nome do arquivo e bloqueio de planilhas inválidas.
+- Leitura e validação de matrícula, nome, nota, duplicidades e intervalos.
+- Preparação simultânea de várias turmas e de AV1/AV2.
+- Sessão persistente do Playwright mantida entre as avaliações.
+- Login único por execução, com seleção de unidade quando necessária.
+- Navegação automatizada até o lançamento de notas.
+- Conferência de matrícula e nome de todos os alunos antes de preencher.
+- Preenchimento do relatório/conteúdo avaliado.
+- Confirmação humana individual antes de salvar cada avaliação.
+- Bloqueio total do salvamento quando há divergência de matrícula ou nome.
+- Relatório final com turmas, avaliações, alunos e ocorrências.
 - Diagnóstico do ambiente Python e Playwright.
-- Teste de inicialização do Chromium.
-- Verificação de conectividade com o portal Ibutumy.
-- Teste de autenticação automática no portal.
 - Armazenamento de credenciais utilizando o gerenciador seguro do sistema operacional.
 
 ## Em desenvolvimento
 
-- Integração completa do fluxo de lançamento de notas.
-- Navegação automatizada entre turmas e componentes curriculares.
-- Conferência de matrícula e nome dos estudantes durante a execução.
-- Preenchimento automatizado de avaliações.
-- Confirmação humana antes de salvar cada avaliação.
-- Histórico de operações.
-- Registro de logs e acompanhamento da execução.
-- Tratamento de falhas e possibilidade de cancelamento.
+- Histórico permanente de operações entre sessões da aplicação.
+- Empacotamento do worker Python e do Chromium para distribuição.
+- Melhorias de acessibilidade e responsividade da interface.
+
+## Testes
+
+```bash
+cd src-tauri
+cargo fmt --check
+cargo check
+cargo test
+
+cd ..
+npm run build
+.venv/bin/python -m unittest discover -s automation-worker/tests -v
+```
 
 ## Segurança
 
@@ -180,9 +195,14 @@ git push
 
 ## Estado do projeto
 
-O projeto está em desenvolvimento ativo. A interface desktop, a importação de planilhas, a estrutura Rust e os testes de comunicação e autenticação com o portal já foram implementados.
+O fluxo completo de lançamento de notas está integrado: importação de várias
+turmas, configuração de AV1/AV2, sessão persistente do Playwright, validação por
+matrícula e nome, preenchimento de notas e relatório, confirmação individual de
+salvamento e relatório final da execução.
 
-A próxima etapa é integrar o processo completo de automação acadêmica, mantendo a validação dos dados e a confirmação humana antes de qualquer gravação.
+Antes de usar em produção, recomenda-se validar manualmente o fluxo no portal
+com uma turma de teste, conferindo seletores, unidades e o comportamento do
+portal após o salvamento.
 
 ---
 
